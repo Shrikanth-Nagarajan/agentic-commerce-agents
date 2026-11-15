@@ -1,0 +1,113 @@
+{
+  "as_of": "2026-11-15T12:00:00Z",
+  "summary": {
+    "orders": 56,
+    "matched": 49,
+    "pending_within_lag": 2,
+    "exceptions": 7,
+    "value_at_risk_minor": 20904,
+    "auto_handled": 5,
+    "needs_approval": 2,
+    "by_type": {
+      "REFUND_NOT_PROCESSED": 1,
+      "DUPLICATE_CAPTURE": 1,
+      "AMOUNT_MISMATCH": 2,
+      "ORPHAN_SETTLEMENT": 1,
+      "MISSING_SETTLEMENT": 1,
+      "FEE_VARIANCE": 1
+    }
+  },
+  "exceptions": [
+    {
+      "type": "REFUND_NOT_PROCESSED",
+      "order_ref": "ORD-1019",
+      "psp_reference": "PSP-49C2FBB695",
+      "channel": "agent",
+      "value_minor": 6700,
+      "detail": "refund of \u00a367.00 requested 8 days ago, not seen in settlement",
+      "proposed_action": "Re-submit the refund",
+      "moves_money": true,
+      "handling": "HUMAN_APPROVAL",
+      "priority": "high",
+      "dispute_risk": true
+    },
+    {
+      "type": "DUPLICATE_CAPTURE",
+      "order_ref": "ORD-1011",
+      "psp_reference": "PSP-5654782D63",
+      "channel": "agent",
+      "value_minor": 3920,
+      "detail": "2 capture lines settled for one order; customer overcharged by \u00a339.20",
+      "proposed_action": "Refund the duplicate capture",
+      "moves_money": true,
+      "handling": "AUTO",
+      "priority": "high",
+      "dispute_risk": true
+    },
+    {
+      "type": "AMOUNT_MISMATCH",
+      "order_ref": "HUM-0004",
+      "psp_reference": "PSP-HUM0004",
+      "channel": "human",
+      "value_minor": 1000,
+      "detail": "settled \u00a383.00 against order \u00a373.00: overcaptured by \u00a310.00",
+      "proposed_action": "Refund the overcaptured amount",
+      "moves_money": true,
+      "handling": "AUTO",
+      "priority": "high",
+      "dispute_risk": true
+    },
+    {
+      "type": "ORPHAN_SETTLEMENT",
+      "order_ref": "",
+      "psp_reference": "PSP-UNKNOWN01",
+      "channel": "unknown",
+      "value_minor": 4999,
+      "detail": "settlement of \u00a349.99 with no matching order",
+      "proposed_action": "Investigate the source of this settlement",
+      "moves_money": false,
+      "handling": "HUMAN_APPROVAL",
+      "priority": "medium",
+      "dispute_risk": false
+    },
+    {
+      "type": "MISSING_SETTLEMENT",
+      "order_ref": "ORD-1003",
+      "psp_reference": "PSP-570840E989",
+      "channel": "agent",
+      "value_minor": 3700,
+      "detail": "captured 9 days ago, no settlement line received",
+      "proposed_action": "Raise a settlement query with the PSP",
+      "moves_money": false,
+      "handling": "AUTO",
+      "priority": "medium",
+      "dispute_risk": false
+    },
+    {
+      "type": "AMOUNT_MISMATCH",
+      "order_ref": "ORD-1007",
+      "psp_reference": "PSP-1ECE01E466",
+      "channel": "agent",
+      "value_minor": 500,
+      "detail": "settled \u00a314.90 against order \u00a319.90: short by \u00a35.00",
+      "proposed_action": "Query the short settlement with the PSP",
+      "moves_money": false,
+      "handling": "AUTO",
+      "priority": "low",
+      "dispute_risk": false
+    },
+    {
+      "type": "FEE_VARIANCE",
+      "order_ref": "ORD-1015",
+      "psp_reference": "PSP-869EA6B0EE",
+      "channel": "agent",
+      "value_minor": 85,
+      "detail": "fee \u00a31.58 against expected \u00a30.73",
+      "proposed_action": "Log for the PSP fee review",
+      "moves_money": false,
+      "handling": "AUTO",
+      "priority": "low",
+      "dispute_risk": false
+    }
+  ]
+}

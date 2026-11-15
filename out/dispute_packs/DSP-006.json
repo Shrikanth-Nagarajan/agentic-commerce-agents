@@ -1,0 +1,100 @@
+{
+  "dispute": {
+    "dispute_id": "DSP-006",
+    "order_ref": "ORD-1023",
+    "network": "visa",
+    "reason_code": "13.6",
+    "amount_minor": 6800,
+    "received_at": "2026-11-14T14:00:00Z",
+    "cardholder_statement": "I returned this and never got my money back."
+  },
+  "reason_label": "Credit Not Processed",
+  "recommendation": "FIGHT",
+  "strength": "strong",
+  "narrative": "On 2026-11-09T05:00:01Z the agent 'shopmate' placed order ORD-1023 for \u00a368.00 at northgate-home. The customer's mandate (M-103) reads: \"Standing household shop, groceries and homeware\", with a budget of \u00a33,000.00, valid 2026-11-01T00:00:00Z to 2026-12-31T23:59:59Z. A refund for this order was processed and is on file.",
+  "rationale": [
+    "A refund for this order was processed and is on file."
+  ],
+  "evidence": [
+    {
+      "label": "Order record with cart contents",
+      "ledger_seq": 131
+    },
+    {
+      "label": "Refund record",
+      "ledger_seq": 210
+    }
+  ],
+  "gaps": [],
+  "mandate": {
+    "mandate_id": "M-103",
+    "user_id": "user-cho",
+    "agent_id": "shopmate",
+    "description": "Standing household shop, groceries and homeware",
+    "max_total_minor": 300000,
+    "currency": "GBP",
+    "allowed_categories": [
+      "groceries",
+      "homeware"
+    ],
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2026-12-31T23:59:59Z",
+    "allowed_merchants": [],
+    "max_transactions": 20,
+    "confirm_above_minor": null,
+    "signature": "17763c4c53d25347aeddea089fb541df65c99ef5ac7cdd7f64b54965a76b92e8"
+  },
+  "cart": {
+    "order_ref": "ORD-1023",
+    "merchant_id": "northgate-home",
+    "items": [
+      {
+        "sku": "H-201",
+        "name": "Cotton towels set",
+        "category": "homeware",
+        "unit_price_minor": 3400,
+        "quantity": 2
+      }
+    ],
+    "currency": "GBP",
+    "shipping_minor": 0,
+    "total_minor": 6800
+  },
+  "timeline": [
+    {
+      "seq": 129,
+      "ts": "2026-11-09T05:00:01Z",
+      "event": "gateway_decision",
+      "hash": "469106db3692da5a"
+    },
+    {
+      "seq": 130,
+      "ts": "2026-11-09T05:00:01Z",
+      "event": "mandate_check",
+      "hash": "2689775b46657504"
+    },
+    {
+      "seq": 131,
+      "ts": "2026-11-09T05:00:01Z",
+      "event": "order_placed",
+      "hash": "e3a797e917dc40fc"
+    },
+    {
+      "seq": 132,
+      "ts": "2026-11-10T05:00:01Z",
+      "event": "delivery_confirmed",
+      "hash": "871363070cd3e2d8"
+    },
+    {
+      "seq": 210,
+      "ts": "2026-11-11T12:00:00Z",
+      "event": "refund_processed",
+      "hash": "1c15bec14e7f2ec2"
+    }
+  ],
+  "ledger_integrity": {
+    "chain_valid": true,
+    "head_hash": "1c15bec14e7f2ec24604a926bf4c7a8e9d4a5050bb46bfd384dac2d870cb0f28"
+  },
+  "requires_human_signoff": true
+}

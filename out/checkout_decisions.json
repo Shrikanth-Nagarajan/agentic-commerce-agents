@@ -1,0 +1,561 @@
+[
+  {
+    "request_id": "REQ-0001",
+    "order_ref": "ORD-0001",
+    "agent_id": "basketbot",
+    "total_minor": 6200,
+    "scenario": "Grocery shop inside mandate",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0002",
+    "order_ref": "ORD-0002",
+    "agent_id": "basketbot",
+    "total_minor": 6890,
+    "scenario": "Second grocery shop, still inside budget (parcel never confirmed delivered)",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0003",
+    "order_ref": "ORD-0003",
+    "agent_id": "basketbot",
+    "total_minor": 4220,
+    "scenario": "Third shop would break the \u00a3150 budget",
+    "status": "BLOCKED",
+    "stage": "mandate",
+    "reasons": [
+      "BUDGET_EXCEEDED"
+    ]
+  },
+  {
+    "request_id": "REQ-0004",
+    "order_ref": "ORD-0004",
+    "agent_id": "shopmate",
+    "total_minor": 34900,
+    "scenario": "TV over step-up threshold; customer confirms",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0005",
+    "order_ref": "ORD-0005",
+    "agent_id": "shopmate",
+    "total_minor": 7200,
+    "scenario": "Agent tries to buy alcohol (merchant does not sell it via agents)",
+    "status": "DECLINED",
+    "stage": "gateway",
+    "reasons": [
+      "BLOCKED_CATEGORY"
+    ]
+  },
+  {
+    "request_id": "REQ-0006",
+    "order_ref": "ORD-0006",
+    "agent_id": "dealhound",
+    "total_minor": 1200,
+    "scenario": "Suspended agent",
+    "status": "DECLINED",
+    "stage": "gateway",
+    "reasons": [
+      "AGENT_SUSPENDED"
+    ]
+  },
+  {
+    "request_id": "REQ-0007",
+    "order_ref": "ORD-0007",
+    "agent_id": "ghost-agent",
+    "total_minor": 1200,
+    "scenario": "Unregistered agent",
+    "status": "DECLINED",
+    "stage": "gateway",
+    "reasons": [
+      "UNKNOWN_AGENT"
+    ]
+  },
+  {
+    "request_id": "REQ-0008",
+    "order_ref": "ORD-0008",
+    "agent_id": "basketbot",
+    "total_minor": 4680,
+    "scenario": "Cart tampered with after signing",
+    "status": "DECLINED",
+    "stage": "gateway",
+    "reasons": [
+      "BAD_SIGNATURE"
+    ]
+  },
+  {
+    "request_id": "REQ-0001",
+    "order_ref": "ORD-0001",
+    "agent_id": "basketbot",
+    "total_minor": 6200,
+    "scenario": "Replay of an earlier request",
+    "status": "DECLINED",
+    "stage": "gateway",
+    "reasons": [
+      "STALE_REQUEST",
+      "REPLAYED_REQUEST"
+    ]
+  },
+  {
+    "request_id": "REQ-0010",
+    "order_ref": "ORD-0010",
+    "agent_id": "basketbot",
+    "total_minor": 950,
+    "scenario": "Mandate expired a week ago",
+    "status": "BLOCKED",
+    "stage": "mandate",
+    "reasons": [
+      "MANDATE_EXPIRED_OR_NOT_YET_VALID"
+    ]
+  },
+  {
+    "request_id": "REQ-0011",
+    "order_ref": "ORD-0011",
+    "agent_id": "shopmate",
+    "total_minor": 4500,
+    "scenario": "Right product, wrong merchant for this mandate",
+    "status": "BLOCKED",
+    "stage": "mandate",
+    "reasons": [
+      "MERCHANT_OUT_OF_SCOPE"
+    ]
+  },
+  {
+    "request_id": "REQ-0012",
+    "order_ref": "ORD-0012",
+    "agent_id": "shopmate",
+    "total_minor": 5400,
+    "scenario": "Toys bought on a towels mandate; merchant in monitor mode so it goes through",
+    "status": "PLACED_IN_MONITOR_MODE",
+    "stage": "order",
+    "reasons": [
+      "CATEGORY_OUT_OF_SCOPE"
+    ]
+  },
+  {
+    "request_id": "REQ-0100",
+    "order_ref": "ORD-1000",
+    "agent_id": "basketbot",
+    "total_minor": 2200,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0101",
+    "order_ref": "ORD-1001",
+    "agent_id": "basketbot",
+    "total_minor": 4740,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0102",
+    "order_ref": "ORD-1002",
+    "agent_id": "shopmate",
+    "total_minor": 1980,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0103",
+    "order_ref": "ORD-1003",
+    "agent_id": "shopmate",
+    "total_minor": 3700,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0104",
+    "order_ref": "ORD-1004",
+    "agent_id": "basketbot",
+    "total_minor": 3410,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0105",
+    "order_ref": "ORD-1005",
+    "agent_id": "basketbot",
+    "total_minor": 1850,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0106",
+    "order_ref": "ORD-1006",
+    "agent_id": "shopmate",
+    "total_minor": 7400,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0107",
+    "order_ref": "ORD-1007",
+    "agent_id": "shopmate",
+    "total_minor": 1990,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0108",
+    "order_ref": "ORD-1008",
+    "agent_id": "basketbot",
+    "total_minor": 5340,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0109",
+    "order_ref": "ORD-1009",
+    "agent_id": "basketbot",
+    "total_minor": 7400,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0110",
+    "order_ref": "ORD-1010",
+    "agent_id": "shopmate",
+    "total_minor": 4750,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0111",
+    "order_ref": "ORD-1011",
+    "agent_id": "shopmate",
+    "total_minor": 3920,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0112",
+    "order_ref": "ORD-1012",
+    "agent_id": "basketbot",
+    "total_minor": 6640,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0113",
+    "order_ref": "ORD-1013",
+    "agent_id": "basketbot",
+    "total_minor": 6800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0114",
+    "order_ref": "ORD-1014",
+    "agent_id": "shopmate",
+    "total_minor": 15000,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0115",
+    "order_ref": "ORD-1015",
+    "agent_id": "shopmate",
+    "total_minor": 4400,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0116",
+    "order_ref": "ORD-1016",
+    "agent_id": "basketbot",
+    "total_minor": 6500,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0117",
+    "order_ref": "ORD-1017",
+    "agent_id": "basketbot",
+    "total_minor": 3830,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0118",
+    "order_ref": "ORD-1018",
+    "agent_id": "shopmate",
+    "total_minor": 7300,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0119",
+    "order_ref": "ORD-1019",
+    "agent_id": "shopmate",
+    "total_minor": 6700,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0120",
+    "order_ref": "ORD-1020",
+    "agent_id": "basketbot",
+    "total_minor": 1200,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0121",
+    "order_ref": "ORD-1021",
+    "agent_id": "basketbot",
+    "total_minor": 2420,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0122",
+    "order_ref": "ORD-1022",
+    "agent_id": "shopmate",
+    "total_minor": 1980,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0123",
+    "order_ref": "ORD-1023",
+    "agent_id": "shopmate",
+    "total_minor": 6800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0124",
+    "order_ref": "ORD-1024",
+    "agent_id": "basketbot",
+    "total_minor": 11200,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0125",
+    "order_ref": "ORD-1025",
+    "agent_id": "basketbot",
+    "total_minor": 4500,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0126",
+    "order_ref": "ORD-1026",
+    "agent_id": "shopmate",
+    "total_minor": 2150,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0127",
+    "order_ref": "ORD-1027",
+    "agent_id": "shopmate",
+    "total_minor": 520,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0128",
+    "order_ref": "ORD-1028",
+    "agent_id": "basketbot",
+    "total_minor": 2370,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0129",
+    "order_ref": "ORD-1029",
+    "agent_id": "basketbot",
+    "total_minor": 5800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0130",
+    "order_ref": "ORD-1030",
+    "agent_id": "shopmate",
+    "total_minor": 7800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0131",
+    "order_ref": "ORD-1031",
+    "agent_id": "shopmate",
+    "total_minor": 7400,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0132",
+    "order_ref": "ORD-1032",
+    "agent_id": "basketbot",
+    "total_minor": 19300,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0133",
+    "order_ref": "ORD-1033",
+    "agent_id": "basketbot",
+    "total_minor": 5260,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0134",
+    "order_ref": "ORD-1034",
+    "agent_id": "shopmate",
+    "total_minor": 2900,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0135",
+    "order_ref": "ORD-1035",
+    "agent_id": "shopmate",
+    "total_minor": 18000,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0136",
+    "order_ref": "ORD-1036",
+    "agent_id": "basketbot",
+    "total_minor": 9200,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0137",
+    "order_ref": "ORD-1037",
+    "agent_id": "basketbot",
+    "total_minor": 5800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0138",
+    "order_ref": "ORD-1038",
+    "agent_id": "shopmate",
+    "total_minor": 6800,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0139",
+    "order_ref": "ORD-1039",
+    "agent_id": "shopmate",
+    "total_minor": 2900,
+    "scenario": "Routine standing-mandate order",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0200",
+    "order_ref": "ORD-2000",
+    "agent_id": "basketbot",
+    "total_minor": 1850,
+    "scenario": "Recent order, still inside the settlement window",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  },
+  {
+    "request_id": "REQ-0201",
+    "order_ref": "ORD-2001",
+    "agent_id": "basketbot",
+    "total_minor": 1200,
+    "scenario": "Recent order, still inside the settlement window",
+    "status": "PLACED",
+    "stage": "order",
+    "reasons": []
+  }
+]

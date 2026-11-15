@@ -1,0 +1,121 @@
+{
+  "dispute": {
+    "dispute_id": "DSP-001",
+    "order_ref": "ORD-0001",
+    "network": "visa",
+    "reason_code": "10.4",
+    "amount_minor": 6200,
+    "received_at": "2026-11-14T09:00:00Z",
+    "cardholder_statement": "I did not make this purchase."
+  },
+  "reason_label": "Other Fraud: Card-Absent Environment",
+  "recommendation": "FIGHT",
+  "strength": "strong",
+  "narrative": "On 2026-11-10T09:00:01Z the agent 'basketbot' placed order ORD-0001 for \u00a362.00 at northgate-grocer. The customer's mandate (M-001) reads: \"Do my weekly grocery shop, keep it under \u00a3150 this fortnight\", with a budget of \u00a3150.00, valid 2026-11-01T00:00:00Z to 2026-11-14T23:59:59Z. The agent was verified and the cart sat inside a mandate signed by the customer, so the purchase was authorised by delegation.",
+  "rationale": [
+    "The agent was verified and the cart sat inside a mandate signed by the customer, so the purchase was authorised by delegation."
+  ],
+  "evidence": [
+    {
+      "label": "Order record with cart contents",
+      "ledger_seq": 12
+    },
+    {
+      "label": "Agent identity and policy decision",
+      "ledger_seq": 10
+    },
+    {
+      "label": "Mandate conformance check",
+      "ledger_seq": 11
+    },
+    {
+      "label": "Delivery confirmation",
+      "ledger_seq": 13
+    }
+  ],
+  "gaps": [],
+  "mandate": {
+    "mandate_id": "M-001",
+    "user_id": "user-ana",
+    "agent_id": "basketbot",
+    "description": "Do my weekly grocery shop, keep it under \u00a3150 this fortnight",
+    "max_total_minor": 15000,
+    "currency": "GBP",
+    "allowed_categories": [
+      "groceries"
+    ],
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2026-11-14T23:59:59Z",
+    "allowed_merchants": [],
+    "max_transactions": 3,
+    "confirm_above_minor": null,
+    "signature": "a36c2ce1bff9ce06881df6f5004c845037a61b882a3af9eb5ff235a72d7f7c84"
+  },
+  "cart": {
+    "order_ref": "ORD-0001",
+    "merchant_id": "northgate-grocer",
+    "items": [
+      {
+        "sku": "G-101",
+        "name": "Weekly veg box",
+        "category": "groceries",
+        "unit_price_minor": 1850,
+        "quantity": 2
+      },
+      {
+        "sku": "G-102",
+        "name": "Basmati rice 5kg",
+        "category": "groceries",
+        "unit_price_minor": 1200,
+        "quantity": 1
+      },
+      {
+        "sku": "G-103",
+        "name": "Paneer 1kg",
+        "category": "groceries",
+        "unit_price_minor": 950,
+        "quantity": 1
+      }
+    ],
+    "currency": "GBP",
+    "shipping_minor": 350,
+    "total_minor": 6200
+  },
+  "timeline": [
+    {
+      "seq": 10,
+      "ts": "2026-11-10T09:00:01Z",
+      "event": "gateway_decision",
+      "hash": "6fbd21950bb7a3dd"
+    },
+    {
+      "seq": 11,
+      "ts": "2026-11-10T09:00:01Z",
+      "event": "mandate_check",
+      "hash": "a89538c0c7e6429c"
+    },
+    {
+      "seq": 12,
+      "ts": "2026-11-10T09:00:01Z",
+      "event": "order_placed",
+      "hash": "3ff3b6162a822a0b"
+    },
+    {
+      "seq": 13,
+      "ts": "2026-11-11T09:00:01Z",
+      "event": "delivery_confirmed",
+      "hash": "098586b52f13935f"
+    },
+    {
+      "seq": 28,
+      "ts": "2026-11-12T11:00:00Z",
+      "event": "gateway_decision",
+      "hash": "46df0baf57b2af5c"
+    }
+  ],
+  "ledger_integrity": {
+    "chain_valid": true,
+    "head_hash": "1c15bec14e7f2ec24604a926bf4c7a8e9d4a5050bb46bfd384dac2d870cb0f28"
+  },
+  "requires_human_signoff": true
+}

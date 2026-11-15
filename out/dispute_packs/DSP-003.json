@@ -1,0 +1,92 @@
+{
+  "dispute": {
+    "dispute_id": "DSP-003",
+    "order_ref": "ORD-0002",
+    "network": "visa",
+    "reason_code": "13.1",
+    "amount_minor": 6890,
+    "received_at": "2026-11-14T11:00:00Z",
+    "cardholder_statement": "The order never arrived."
+  },
+  "reason_label": "Merchandise / Services Not Received",
+  "recommendation": "ACCEPT",
+  "strength": "n/a",
+  "narrative": "On 2026-11-11T09:00:01Z the agent 'basketbot' placed order ORD-0002 for \u00a368.90 at northgate-grocer. The customer's mandate (M-001) reads: \"Do my weekly grocery shop, keep it under \u00a3150 this fortnight\", with a budget of \u00a3150.00, valid 2026-11-01T00:00:00Z to 2026-11-14T23:59:59Z. There is no delivery confirmation on file, so the claim cannot be rebutted.",
+  "rationale": [
+    "There is no delivery confirmation on file, so the claim cannot be rebutted."
+  ],
+  "evidence": [
+    {
+      "label": "Order record with cart contents",
+      "ledger_seq": 16
+    }
+  ],
+  "gaps": [
+    "delivery confirmation"
+  ],
+  "mandate": {
+    "mandate_id": "M-001",
+    "user_id": "user-ana",
+    "agent_id": "basketbot",
+    "description": "Do my weekly grocery shop, keep it under \u00a3150 this fortnight",
+    "max_total_minor": 15000,
+    "currency": "GBP",
+    "allowed_categories": [
+      "groceries"
+    ],
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2026-11-14T23:59:59Z",
+    "allowed_merchants": [],
+    "max_transactions": 3,
+    "confirm_above_minor": null,
+    "signature": "a36c2ce1bff9ce06881df6f5004c845037a61b882a3af9eb5ff235a72d7f7c84"
+  },
+  "cart": {
+    "order_ref": "ORD-0002",
+    "merchant_id": "northgate-grocer",
+    "items": [
+      {
+        "sku": "G-101",
+        "name": "Weekly veg box",
+        "category": "groceries",
+        "unit_price_minor": 1850,
+        "quantity": 3
+      },
+      {
+        "sku": "G-104",
+        "name": "Oat milk x6",
+        "category": "groceries",
+        "unit_price_minor": 990,
+        "quantity": 1
+      }
+    ],
+    "currency": "GBP",
+    "shipping_minor": 350,
+    "total_minor": 6890
+  },
+  "timeline": [
+    {
+      "seq": 14,
+      "ts": "2026-11-11T09:00:01Z",
+      "event": "gateway_decision",
+      "hash": "5030f238ed0c663f"
+    },
+    {
+      "seq": 15,
+      "ts": "2026-11-11T09:00:01Z",
+      "event": "mandate_check",
+      "hash": "fb4a7fa3bdc542e1"
+    },
+    {
+      "seq": 16,
+      "ts": "2026-11-11T09:00:01Z",
+      "event": "order_placed",
+      "hash": "9fbb56f60f1e8810"
+    }
+  ],
+  "ledger_integrity": {
+    "chain_valid": true,
+    "head_hash": "1c15bec14e7f2ec24604a926bf4c7a8e9d4a5050bb46bfd384dac2d870cb0f28"
+  },
+  "requires_human_signoff": true
+}

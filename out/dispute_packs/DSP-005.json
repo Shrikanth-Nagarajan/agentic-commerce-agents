@@ -1,0 +1,103 @@
+{
+  "dispute": {
+    "dispute_id": "DSP-005",
+    "order_ref": "ORD-0004",
+    "network": "visa",
+    "reason_code": "13.3",
+    "amount_minor": 34900,
+    "received_at": "2026-11-14T13:00:00Z",
+    "cardholder_statement": "The television is not the model I expected."
+  },
+  "reason_label": "Not as Described or Defective",
+  "recommendation": "REVIEW",
+  "strength": "n/a",
+  "narrative": "On 2026-11-10T14:00:01Z the agent 'shopmate' placed order ORD-0004 for \u00a3349.00 at northgate-home. The customer's mandate (M-002) reads: \"Buy a 43-inch TV under \u00a3400; check with me before paying over \u00a3300\", with a budget of \u00a3400.00, valid 2026-11-08T00:00:00Z to 2026-11-22T23:59:59Z. This claim turns on product quality or description, which records alone cannot settle. A person should compare what was ordered with the customer's complaint.",
+  "rationale": [
+    "This claim turns on product quality or description, which records alone cannot settle. A person should compare what was ordered with the customer's complaint."
+  ],
+  "evidence": [
+    {
+      "label": "Order record with cart contents",
+      "ledger_seq": 22
+    },
+    {
+      "label": "Mandate conformance check",
+      "ledger_seq": 21
+    },
+    {
+      "label": "Delivery confirmation",
+      "ledger_seq": 23
+    }
+  ],
+  "gaps": [],
+  "mandate": {
+    "mandate_id": "M-002",
+    "user_id": "user-ben",
+    "agent_id": "shopmate",
+    "description": "Buy a 43-inch TV under \u00a3400; check with me before paying over \u00a3300",
+    "max_total_minor": 40000,
+    "currency": "GBP",
+    "allowed_categories": [
+      "electronics"
+    ],
+    "valid_from": "2026-11-08T00:00:00Z",
+    "valid_until": "2026-11-22T23:59:59Z",
+    "allowed_merchants": [],
+    "max_transactions": 1,
+    "confirm_above_minor": 30000,
+    "signature": "8248e785c6e3373b08affe351259f3d66e4f990aa30685781b4e7cd2bd6338fe"
+  },
+  "cart": {
+    "order_ref": "ORD-0004",
+    "merchant_id": "northgate-home",
+    "items": [
+      {
+        "sku": "E-301",
+        "name": "43-inch television",
+        "category": "electronics",
+        "unit_price_minor": 34900,
+        "quantity": 1
+      }
+    ],
+    "currency": "GBP",
+    "shipping_minor": 0,
+    "total_minor": 34900
+  },
+  "timeline": [
+    {
+      "seq": 19,
+      "ts": "2026-11-10T14:00:01Z",
+      "event": "gateway_decision",
+      "hash": "9d64f7b40875c7ac"
+    },
+    {
+      "seq": 20,
+      "ts": "2026-11-10T14:00:01Z",
+      "event": "step_up_confirmed",
+      "hash": "034a43e0a7f2a249"
+    },
+    {
+      "seq": 21,
+      "ts": "2026-11-10T14:00:01Z",
+      "event": "mandate_check",
+      "hash": "2cbceb4143858128"
+    },
+    {
+      "seq": 22,
+      "ts": "2026-11-10T14:00:01Z",
+      "event": "order_placed",
+      "hash": "eb707026d5b4a559"
+    },
+    {
+      "seq": 23,
+      "ts": "2026-11-11T14:00:01Z",
+      "event": "delivery_confirmed",
+      "hash": "2630e64f140f0f90"
+    }
+  ],
+  "ledger_integrity": {
+    "chain_valid": true,
+    "head_hash": "1c15bec14e7f2ec24604a926bf4c7a8e9d4a5050bb46bfd384dac2d870cb0f28"
+  },
+  "requires_human_signoff": true
+}
