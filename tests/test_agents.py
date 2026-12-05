@@ -150,6 +150,10 @@ class DisputeTests(unittest.TestCase):
         a = assess(self.dispute(), self.pipeline(enforce=False, category="toys").ledger)
         self.assertEqual(a.recommendation, "ACCEPT")
 
+    def test_accept_explains_monitor_mode(self):
+        a = assess(self.dispute(), self.pipeline(enforce=False, category="toys").ledger)
+        self.assertTrue(any("monitor mode" in r for r in a.rationale))
+
     def test_not_received(self):
         self.assertEqual(assess(self.dispute("13.1"), self.pipeline().ledger).recommendation, "FIGHT")
         self.assertEqual(assess(self.dispute("13.1"), self.pipeline(deliver=False).ledger).recommendation, "ACCEPT")

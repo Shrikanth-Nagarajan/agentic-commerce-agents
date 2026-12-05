@@ -1,6 +1,8 @@
 # Agentic commerce agents
 
-Three working prototypes for the merchant side of agentic commerce, built around one shared evidence ledger. Python standard library only, synthetic data only, 32 unit tests.
+Three working prototypes for the merchant side of agentic commerce, built around one shared evidence ledger. Python standard library only, synthetic data only, 33 unit tests.
+
+By Shri Nagarajan.
 
 When an AI agent shops on a customer's behalf, a merchant has three new questions to answer:
 
@@ -14,7 +16,7 @@ When an AI agent shops on a customer's behalf, a merchant has three new question
 
 ```bash
 python3 run_demo.py                          # end-to-end demo, writes to ./out/
-python3 -m unittest discover -s tests -v     # 32 tests
+python3 -m unittest discover -s tests -v     # 33 tests
 ```
 
 Needs Python 3.10 or later. Nothing to install.
