@@ -4,6 +4,9 @@ Three working prototypes for the merchant side of agentic commerce, built around
 
 By Shri Nagarajan.
 
+- **Clickable prototype:** https://shrikanth-nagarajan.github.io/agentic-commerce-agents/ (or open `index.html`)
+- **One-page brief:** https://shrikanth-nagarajan.github.io/agentic-commerce-agents/brief.html
+
 When an AI agent shops on a customer's behalf, a merchant has three new questions to answer:
 
 | Question | Agent | Code |
@@ -21,7 +24,7 @@ python3 -m unittest discover -s tests -v     # 33 tests
 
 Needs Python 3.10 or later. Nothing to install.
 
-The demo pushes 54 synthetic agent checkout requests through the gateway and mandate check, reconciles the resulting orders against a simulated PSP settlement file with breaks planted in it, then builds evidence packs for six chargebacks. Sample output is committed in `out/` so you can read it without running anything. Start with `out/dispute_packs/DSP-002.md`.
+The demo pushes 54 synthetic agent checkout requests through the gateway and mandate check, reconciles the resulting orders against a simulated PSP settlement file with breaks planted in it, then builds evidence packs for six chargebacks. Sample output is committed in `out/` so you can read it without running anything. `python3 site/build.py` turns it into `index.html`, the clickable version. Start with `out/dispute_packs/DSP-002.md`.
 
 ## What each agent does
 

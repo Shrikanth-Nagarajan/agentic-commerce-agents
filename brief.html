@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic commerce: the merchant side · Brief</title>
+<meta name="description" content="One-page brief by Shri Nagarajan on what a merchant needs when an AI agent shops for a customer.">
+<style>
+:root{--bg:#fff;--text:#2c333a;--strong:#141a20;--muted:#5d6975;--line:#e4e8eb;--accent:#0b5f70;--soft:#f4f6f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--text:#d6dbe0;--strong:#f4f6f8;--muted:#a1aab3;--line:#2a3037;--accent:#5fb7c8;--soft:#0e1114}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--text);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:740px;margin:32px auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:40px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+h1{font-size:26px;line-height:1.2;color:var(--strong);margin:0 0 4px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13.5px}
+.btn{display:inline-block;font-weight:600;font-size:14px;color:#fff;background:var(--accent);border-radius:8px;padding:9px 16px;text-decoration:none;white-space:nowrap}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2{font-size:14px;color:var(--strong);margin:22px 0 6px;font-weight:700}
+p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--strong)}
+ul,ol{margin:0 0 10px;padding-left:20px}li{margin-bottom:5px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.nums div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.nums b{display:block;font-size:20px;color:var(--strong)}
+.nums span{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;color:var(--muted);font-size:13px}
+@media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:24px 18px}h1{font-size:22px}.nums{grid-template-columns:1fr}}
+@media print{body{background:#fff}.page{margin:0;border:0;padding:0}.btn{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div>
+      <h1>Agentic commerce: the merchant side</h1>
+      <div class="meta">One-page brief · Shri Nagarajan · December 2026</div>
+    </div>
+    <a class="btn" href="index.html">Open the prototype</a>
+  </header>
+  <p class="lead">Most agentic commerce demos I've seen are about getting an agent to pay. I wanted to look at the other end: what a merchant needs when an agent turns up at checkout, and what happens weeks later when the customer says "I never asked for that".</p>
+
+  <h2>The problem</h2>
+  <p>Card disputes assume a person pressed pay. With an agent, the customer approves a mandate (a scope, a budget, a time window), not each purchase. If the merchant can't show what the agent was allowed to do, it can't win a dispute. It also can't tell quickly which disputes it shouldn't bother fighting.</p>
+
+  <h2>What I built</h2>
+  <p>Three small agents sharing one tamper-evident ledger:</p>
+  <ul>
+    <li><b>An acceptance gateway</b> that checks the agent is registered, the request is signed and fresh, it isn't a replay, and the order fits the merchant's own limits.</li>
+    <li><b>A mandate check</b> that compares every cart against what the customer actually signed, including a running budget and purchase count.</li>
+    <li><b>A reconciliation agent</b> that finds six kinds of break once the money settles, and decides which it can fix itself and which need a person.</li>
+  </ul>
+  <p>When a chargeback arrives, it builds an evidence pack from the ledger and recommends fight, accept or review. The bit I didn't expect: its most useful answer is often "refund it". When the agent bought toys on a towels mandate, the merchant's own records back the customer.</p>
+  <p>Two design calls I'd defend. No language model decides anything that touches money; every limit is plain code. And it runs in monitor mode first, recording breaches without blocking, because no merchant switches on a control on day one that might decline real orders.</p>
+
+  <h2>Try this</h2>
+  <ol>
+    <li>Open <b>DSP-002</b> under Disputes and read why it says refund.</li>
+    <li>In <b>Try a mandate</b>, add the building blocks to the basket, then send it in enforce mode and again in monitor mode.</li>
+    <li>In <b>Evidence ledger</b>, quietly edit entry 34 and verify the chain.</li>
+  </ol>
+
+  <h2>What I'd do next</h2>
+  <p>Swap the simplified signatures for real asymmetric ones, read real AP2 mandate objects, and check the reason-code mapping against current scheme rules. Most of all, put the evidence packs in front of five disputes analysts and ask whether they'd submit them. That needs no code and would tell me the most.</p>
+<h2>About me</h2><p>I work in payments product, mostly on the merchant side: authorisation, chargebacks, fraud and how people pay. Before that I worked on AML transaction monitoring and cross-border payments. I build prototypes like this in my own time, because building something is the quickest way I know to find out whether an idea holds up.</p>
+  <footer>Built in my own time. Python standard library, 33 tests, synthetic data only. Not affiliated with any merchant, payment provider or card network, and not a statement of any scheme's rules. Code: <a href="https://github.com/Shrikanth-Nagarajan/agentic-commerce-agents">github.com/Shrikanth-Nagarajan/agentic-commerce-agents</a></footer>
+</main>
+</body>
+</html>

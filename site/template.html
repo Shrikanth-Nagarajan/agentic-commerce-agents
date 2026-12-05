@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic commerce: the merchant side · Prototype</title>
+<meta name="description" content="Clickable prototype by Shri Nagarajan: an acceptance gateway, mandate checks, reconciliation and dispute evidence packs for AI agent purchases, on synthetic data.">
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#16202a;--ink2:#36424e;--muted:#5d6975;--line:#dde3e7;--soft:#eef2f4;--accent:#0b5f70;--accent-soft:#dcecef;--ok:#1d7446;--ok-soft:#e1f2e8;--warn:#8a5a00;--warn-soft:#fbefd5;--bad:#b4232f;--bad-soft:#fbe3e5;--r:10px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.mono,.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.concept{background:var(--ink);color:#e6eaee;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.concept a{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:760px;margin:0 0 18px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+tr.sel td{background:var(--accent-soft)!important}
+td.mono{white-space:nowrap}
+.tw{overflow-x:auto;position:relative}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--soft);color:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.checks li:last-child{border-bottom:0}
+.tick{font-weight:700}.tick.y{color:var(--ok)}.tick.n{color:var(--bad)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink2)}
+.verdict{border-radius:var(--r);padding:12px 14px;margin:10px 0;font-weight:600}
+.quote{font-size:20px;font-weight:700;line-height:1.3;margin:4px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft)}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input[type=number],select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;background:#fff}
+.cb{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+.cb label{display:flex;align-items:center;gap:6px;color:var(--ink);margin:0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;cursor:pointer;text-align:left;font:inherit;font-size:14px}
+.item[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.item small{display:block;color:var(--muted)}
+.log{font-size:13.5px;max-height:220px;overflow:auto}
+.chain{font-size:13px}
+.chain tr.broken td{background:var(--bad-soft)}
+.hint{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+@media (max-width:860px){.grid,.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="concept"><span>Prototype by Shri Nagarajan. Built in my own time on synthetic data. No real merchant, customer or card network is involved.</span><a href="brief.html">Read the one-page brief</a></div>
+<div class="wrap">
+  <h1>Agentic commerce: the merchant side</h1>
+  <p class="sub">When an AI agent shops for a customer, the merchant needs to know three things: is this a real agent, did the customer actually allow this cart, and can we prove it if they dispute it later. These are the results of running 54 synthetic agent checkouts through the Python prototype, plus a mandate check you can try yourself.</p>
+  <div class="flow"><span>Agent request</span>→<span>Acceptance gateway</span>→<span>Mandate check</span>→<span>Order</span>→<span>Settlement</span>→<span>Reconciliation</span>→<span>Dispute pack</span></div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="disputes" aria-selected="true">Disputes</button>
+    <button role="tab" data-tab="try" aria-selected="false">Try a mandate</button>
+    <button role="tab" data-tab="checkout" aria-selected="false">Checkout decisions</button>
+    <button role="tab" data-tab="recon" aria-selected="false">Reconciliation</button>
+    <button role="tab" data-tab="ledger" aria-selected="false">Evidence ledger</button>
+  </nav>
+
+  <section id="tab-disputes" role="tabpanel">
+    <div class="hint">Six chargebacks arrived. For each one the agent pulls the evidence from the ledger and recommends fight, accept or review. Start with <b>DSP-002</b>: the agent bought toys on a towels mandate, and the right answer is to refund.</div>
+    <div class="grid">
+      <div class="card"><h2>Chargebacks</h2><div class="tw"><table><thead><tr><th>Dispute</th><th>Reason</th><th class="r">Amount</th><th>Recommendation</th></tr></thead><tbody id="dsp-list"></tbody></table></div></div>
+      <div class="card" id="dsp-view"></div>
+    </div>
+  </section>
+
+  <section id="tab-try" role="tabpanel" hidden>
+    <div class="hint">The customer signed a mandate for towels. Change what the agent is allowed to do, put things in its basket and send it to checkout. Every rule is plain code: nothing a model says can argue past a limit.</div>
+    <div class="grid">
+      <div class="card">
+        <h2>Mandate the customer signed</h2>
+        <p class="quote" style="font-size:17px">“New towels for the guest room, max £100”</p>
+        <div class="two">
+          <div><label for="m-budget">Budget (£)</label><input id="m-budget" type="number" min="0" step="1" value="100"></div>
+          <div><label for="m-count">Most purchases</label><input id="m-count" type="number" min="1" step="1" value="2"></div>
+          <div><label for="m-merchant">Allowed merchants</label><select id="m-merchant"><option value="">Any merchant</option><option value="northgate-home">northgate-home only</option></select></div>
+          <div><label for="m-confirm">Customer confirms above (£)</label><input id="m-confirm" type="number" min="0" step="1" placeholder="Never"></div>
+        </div>
+        <label>Allowed categories</label>
+        <div class="cb" id="m-cats"></div>
+        <label>Merchant runs the check in</label>
+        <div class="filters" role="group" aria-label="Mode"><button class="btn" data-mode="enforce" aria-pressed="true">Enforce mode</button><button class="btn" data-mode="monitor" aria-pressed="false">Monitor mode</button></div>
+        <h3>Agent's basket</h3>
+        <div class="items" id="t-items"></div>
+        <div style="margin-top:10px"><label for="t-merchant">Checking out at</label><select id="t-merchant"><option>northgate-home</option><option>northgate-grocer</option><option>budget-bazaar</option></select></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="t-send">Send to checkout</button><button class="btn" id="t-reset">Start again</button></div>
+      </div>
+      <div class="card" id="t-result"><h2>Result</h2><p class="muted">Pick something for the basket and send it to checkout.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-checkout" role="tabpanel" hidden>
+    <div class="stats" id="co-stats"></div>
+    <div class="grid">
+      <div class="card"><div class="filters" id="co-filters"></div><div class="tw"><table><thead><tr><th>Request</th><th>What happened</th><th class="r">Cart</th><th>Outcome</th></tr></thead><tbody id="co-list"></tbody></table></div></div>
+      <div class="card" id="co-view"><p class="muted">Select a request to see every check the gateway and the mandate verifier ran.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-recon" role="tabpanel" hidden>
+    <div class="stats" id="rc-stats"></div>
+    <div class="card"><h2>Breaks found against the settlement file</h2><p class="muted small">Anything that moves money above a set limit, or involves money nobody can explain, goes to a person. Everything else is handled automatically and written to the ledger.</p><div class="tw"><table><thead><tr><th>Priority</th><th>Break</th><th>Order</th><th class="r">Value</th><th>What happens</th></tr></thead><tbody id="rc-list"></tbody></table></div></div>
+  </section>
+
+  <section id="tab-ledger" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Every decision, hash-chained</h2>
+      <p class="muted small">Each entry carries the hash of the one before it, so any later edit breaks the chain. Your browser recomputes all the hashes here, using the same rules as the Python code.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn pri" id="lg-verify">Verify the chain</button><button class="btn" id="lg-tamper">Quietly edit entry 34</button><button class="btn" id="lg-reset">Undo the edit</button></div>
+      <div id="lg-status" class="verdict neu">Not checked yet.</div>
+      <div class="tw" style="max-height:460px;overflow:auto"><table class="chain"><thead><tr><th>#</th><th>Time</th><th>Event</th><th>Reference</th><th>Hash</th></tr></thead><tbody id="lg-list"></tbody></table></div>
+    </div>
+  </section>
+
+  <footer>Prototype by Shri Nagarajan. All merchants, agents, customers and orders are invented. Signatures are simplified, reason-code mapping is illustrative, and nothing here is a statement of any card network's rules. <a href="brief.html">Brief</a> · <a href="https://github.com/Shrikanth-Nagarajan/agentic-commerce-agents">Code</a></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp = m => "£" + (m / 100).toLocaleString("en-GB", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const day = ts => new Date(ts).toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC"});
+const human = s => String(s).replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+
+/* tabs */
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+function showTab(t) {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  document.querySelectorAll("[role=tabpanel]").forEach(p => p.hidden = p.id !== "tab-" + t);
+}
+const checkList = checks => `<ul class="checks">${checks.map(c => `<li><span class="tick ${c.passed ? "y" : "n"}" aria-label="${c.passed ? "Passed" : "Failed"}">${c.passed ? "✓" : "✕"}</span><span><b>${esc(human(c.name))}</b><br><span class="small muted">${esc(c.detail)}</span></span></li>`).join("")}</ul>`;
+
+/* disputes */
+const recClass = r => r === "FIGHT" ? "ok" : r === "ACCEPT" ? "bad" : "warn";
+function renderDisputes(sel) {
+  $("#dsp-list").innerHTML = DATA.disputes.map(d => `<tr class="click ${d.dispute.dispute_id === sel ? "sel" : ""}" data-dsp="${d.dispute.dispute_id}" tabindex="0"><td class="mono">${d.dispute.dispute_id}</td><td>${esc(d.reason_label)}<br><span class="small muted">${esc(d.dispute.network)} ${esc(d.dispute.reason_code)}</span></td><td class="r num">${gbp(d.dispute.amount_minor)}</td><td><span class="pill ${recClass(d.recommendation)}">${d.recommendation}${d.strength && d.strength !== "n/a" ? " · " + d.strength : ""}</span></td></tr>`).join("");
+  const d = DATA.disputes.find(x => x.dispute.dispute_id === sel);
+  const m = d.mandate || {}, cart = d.cart || {items: []};
+  const verdictText = {FIGHT: "The evidence supports the merchant.", ACCEPT: "Refund it. Fighting would waste time and lose.", REVIEW: "A person should look at this before anyone responds."}[d.recommendation];
+  $("#dsp-view").innerHTML = `
+    <div class="small muted mono">${esc(d.dispute.dispute_id)} · ${esc(d.dispute.network)} ${esc(d.dispute.reason_code)} · ${gbp(d.dispute.amount_minor)} · order ${esc(d.dispute.order_ref)}</div>
+    <p class="quote">“${esc(d.dispute.cardholder_statement)}”</p>
+    <div class="verdict ${recClass(d.recommendation)}">${d.recommendation}${d.strength && d.strength !== "n/a" ? " (" + d.strength + " evidence)" : ""}. ${verdictText}</div>
+    <h3>Why</h3>${d.rationale.map(r => `<p>${esc(r)}</p>`).join("")}
+    <div class="two">
+      <div class="box"><h3 style="margin-top:0">Customer allowed</h3><p><b>“${esc(m.description)}”</b></p><p class="small mono">categories: ${esc((m.allowed_categories || []).join(", "))}<br>budget: ${gbp(m.max_total_minor || 0)}<br>merchants: ${esc((m.allowed_merchants || []).join(", ") || "any")}</p></div>
+      <div class="box"><h3 style="margin-top:0">Agent bought</h3>${cart.items.map(i => `<p class="small"><b>${esc(i.name)}</b> × ${i.quantity}<br><span class="mono">${esc(i.category)} · ${gbp(i.unit_price_minor)}</span></p>`).join("")}<p class="small mono">at ${esc(cart.merchant_id)}</p></div>
+    </div>
+    <h3>Evidence cited from the ledger</h3>
+    <ul class="checks">${d.evidence.map(e => `<li><span class="tick y">✓</span><span>${esc(e.label)} <button class="btn" style="padding:0 8px;font-size:12px" data-goto="${e.ledger_seq}">entry ${e.ledger_seq}</button></span></li>`).join("")}${d.gaps.map(g => `<li><span class="tick n">✕</span><span>Missing: ${esc(g)}</span></li>`).join("")}</ul>
+    <p class="small muted" style="margin-top:10px">Ledger chain valid: <b>${d.ledger_integrity.chain_valid ? "yes" : "no"}</b>. A person signs off before anything goes to the card network.</p>`;
+}
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-dsp]"); if (r) renderDisputes(r.dataset.dsp);
+  const g = e.target.closest("[data-goto]"); if (g) { showTab("ledger"); const row = document.getElementById("lg-" + g.dataset.goto); if (row) { row.scrollIntoView({block: "center"}); row.classList.add("sel"); setTimeout(() => row.classList.remove("sel"), 2500); } }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter") { const r = e.target.closest("[data-dsp],[data-req]"); if (r) r.click(); } });
+
+/* checkout decisions */
+const outcome = s => ({PLACED: ["Placed", "ok"], DECLINED: ["Declined at gateway", "bad"], BLOCKED: ["Blocked by mandate", "bad"], PLACED_IN_MONITOR_MODE: ["Placed, breach recorded", "warn"]}[s] || [s, "neu"]);
+let coFilter = "all", coSel = null;
+function renderCheckout() {
+  const ds = DATA.decisions, count = s => ds.filter(d => d.status === s).length;
+  $("#co-stats").innerHTML = [["Requests", ds.length], ["Placed", count("PLACED")], ["Stopped", count("DECLINED") + count("BLOCKED")], ["Breach recorded", count("PLACED_IN_MONITOR_MODE")]].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  const opts = [["all", "All"], ["stopped", "Stopped or flagged"], ["PLACED", "Placed"]];
+  $("#co-filters").innerHTML = opts.map(([k, l]) => `<button class="btn" data-cof="${k}" aria-pressed="${coFilter === k}">${l}</button>`).join("");
+  const rows = ds.filter(d => coFilter === "all" || (coFilter === "stopped" ? d.status !== "PLACED" : d.status === coFilter));
+  $("#co-list").innerHTML = rows.map(d => { const [l, c] = outcome(d.status); return `<tr class="click ${d.request_id === coSel ? "sel" : ""}" data-req="${d.request_id}" tabindex="0"><td class="mono">${d.request_id}<br><span class="small muted">${esc(d.agent_id)}</span></td><td>${esc(d.scenario)}</td><td class="r num">${gbp(d.total_minor)}</td><td><span class="pill ${c}">${l}</span></td></tr>`; }).join("");
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-cof]"); if (f) { coFilter = f.dataset.cof; renderCheckout(); }
+  const r = e.target.closest("[data-req]"); if (!r) return;
+  coSel = r.dataset.req; renderCheckout();
+  const d = DATA.decisions.find(x => x.request_id === coSel), [l, c] = outcome(d.status);
+  $("#co-view").innerHTML = `<div class="small muted mono">${d.request_id} · ${esc(d.agent_id)} · ${esc(d.order_ref)}</div><h2 style="margin-top:4px">${esc(d.scenario)}</h2><div class="verdict ${c}">${l}${d.reasons && d.reasons.length ? ": " + esc(d.reasons.join(", ")) : ""}</div>
+    ${d.gateway ? `<h3>Acceptance gateway</h3>${checkList(d.gateway.checks)}` : ""}
+    ${d.mandate ? `<h3>Mandate check (${esc(d.mandate.enforcement)} mode)</h3>${checkList(d.mandate.checks)}` : `<p class="small muted">Stopped at the gateway, so the mandate was never checked.</p>`}`;
+  if (window.innerWidth < 860) $("#co-view").scrollIntoView({behavior: "smooth"});
+});
+
+/* reconciliation */
+function renderRecon() {
+  const s = DATA.ops.summary;
+  $("#rc-stats").innerHTML = [["Orders", s.orders], ["Matched", s.matched], ["Breaks", s.exceptions], ["Value at risk", gbp(s.value_at_risk_minor)]].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  const pc = p => p === "high" ? "bad" : p === "medium" ? "warn" : "neu";
+  $("#rc-list").innerHTML = DATA.ops.exceptions.map(x => `<tr><td><span class="pill ${pc(x.priority)}">${x.priority}</span></td><td><b>${esc(human(x.type.toLowerCase()))}</b><br><span class="small muted">${esc(x.detail)}</span></td><td class="mono">${esc(x.order_ref)}</td><td class="r num">${gbp(x.value_minor)}</td><td>${esc(x.proposed_action)}<br><span class="pill ${x.handling === "AUTO" ? "ok" : "warn"}">${x.handling === "AUTO" ? "Handled automatically" : "Needs a person"}</span>${x.dispute_risk ? ' <span class="pill neu">dispute risk</span>' : ""}</td></tr>`).join("");
+}
+
+/* ledger, with the same canonical JSON as the Python code */
+const canon = v => {
+  if (v === null || typeof v !== "object") return typeof v === "string" ? JSON.stringify(v).replace(/[\u0080-￿]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0")) : JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+  return "{" + Object.keys(v).sort().map(k => canon(k) + ":" + canon(v[k])).join(",") + "}";
+};
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+let ledger = JSON.parse(JSON.stringify(DATA.ledger));
+function renderLedger(bad) {
+  $("#lg-list").innerHTML = ledger.map(e => `<tr id="lg-${e.seq}" class="${bad && e.seq >= bad ? "broken" : ""}"><td class="num">${e.seq}</td><td class="num">${day(e.ts)}</td><td>${esc(human(e.event_type))}</td><td class="mono">${esc(e.ref)}</td><td class="mono">${e.hash.slice(0, 16)}…</td></tr>`).join("");
+}
+$("#lg-verify").addEventListener("click", async () => {
+  if (!window.crypto || !crypto.subtle) { $("#lg-status").textContent = "This browser can't compute hashes here. Open the page over https."; return; }
+  let prev = "0".repeat(64), bad = null;
+  for (const e of ledger) { const {hash, ...body} = e; if (e.prev_hash !== prev || await sha(canon(body)) !== hash) { bad = e.seq; break; } prev = hash; }
+  $("#lg-status").className = "verdict " + (bad ? "bad" : "ok");
+  $("#lg-status").textContent = bad ? `Chain broken at entry ${bad}. Someone changed the record after it was written, and every dispute pack that cites it now goes to a person.` : `All ${ledger.length} entries check out. Head hash ${ledger[ledger.length - 1].hash.slice(0, 16)}…`;
+  renderLedger(bad);
+  if (bad) document.getElementById("lg-" + bad).scrollIntoView({block: "center"});
+});
+$("#lg-tamper").addEventListener("click", () => { const e = ledger.find(x => x.seq === 34); if (e && e.payload) { e.payload.conformant = true; e.payload.findings = []; } $("#lg-status").className = "verdict warn"; $("#lg-status").textContent = "Entry 34 now says the toys order was inside the mandate. The hashes haven't changed. Verify the chain to see if it's caught."; });
+$("#lg-reset").addEventListener("click", () => { ledger = JSON.parse(JSON.stringify(DATA.ledger)); $("#lg-status").className = "verdict neu"; $("#lg-status").textContent = "Edit undone. Not checked yet."; renderLedger(null); });
+
+/* try a mandate: the same checks as aca/mandate/verifier.py */
+const CATS = ["homeware", "groceries", "toys", "electronics", "alcohol"];
+const ITEMS = [["Cotton towels set", "homeware", 3400], ["Bath sheets x2", "homeware", 2600], ["Storage baskets x3", "homeware", 2200], ["Building blocks set", "toys", 5400], ["Weekly veg box", "groceries", 1850], ["Wireless headphones", "electronics", 8900], ["Red wine case", "alcohol", 7200]];
+const BLOCKED = ["alcohol", "tobacco", "gift_cards"], CEILING = 100000, STEPUP = 25000;
+let basket = new Set([0]), spent = 0, used = 0, mode = "enforce", log = [];
+$("#m-cats").innerHTML = CATS.map(c => `<label><input type="checkbox" value="${c}" ${c === "homeware" ? "checked" : ""}> ${c}</label>`).join("");
+function renderItems() { $("#t-items").innerHTML = ITEMS.map(([n, c, p], i) => `<button class="item" data-item="${i}" aria-pressed="${basket.has(i)}">${esc(n)}<small>${c} · ${gbp(p)}</small></button>`).join(""); }
+document.addEventListener("click", e => {
+  const it = e.target.closest("[data-item]"); if (it) { const i = +it.dataset.item; basket.has(i) ? basket.delete(i) : basket.add(i); renderItems(); }
+  const md = e.target.closest("[data-mode]"); if (md) { mode = md.dataset.mode; document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode)); }
+});
+$("#t-reset").addEventListener("click", () => { spent = 0; used = 0; log = []; basket = new Set([0]); renderItems(); $("#t-result").innerHTML = `<h2>Result</h2><p class="muted">Budget and purchase count reset. Pick something and send it to checkout.</p>`; });
+$("#t-send").addEventListener("click", () => {
+  const items = [...basket].map(i => ITEMS[i]); const merchant = $("#t-merchant").value;
+  if (!items.length) { $("#t-result").innerHTML = `<h2>Result</h2><p class="muted">The basket is empty.</p>`; return; }
+  const total = items.reduce((s, x) => s + x[2], 0), cats = [...new Set(items.map(x => x[1]))];
+  const allowed = [...document.querySelectorAll("#m-cats input:checked")].map(x => x.value);
+  const budget = Math.round((+$("#m-budget").value || 0) * 100), maxN = +$("#m-count").value || 1;
+  const onlyM = $("#m-merchant").value, confirmAbove = $("#m-confirm").value === "" ? null : Math.round(+$("#m-confirm").value * 100);
+  const blocked = cats.filter(c => BLOCKED.includes(c));
+  const gate = [
+    {name: "agent_registered", passed: true, detail: "agent 'shopmate' found in registry"},
+    {name: "signature_valid", passed: true, detail: "request signature matches registered key"},
+    {name: "categories_permitted", passed: !blocked.length, detail: blocked.length ? `this merchant does not sell ${blocked.join(", ")} through agents` : "no blocked categories in cart"},
+    {name: "under_order_ceiling", passed: total <= CEILING, detail: `cart total ${gbp(total)} against ceiling ${gbp(CEILING)}`},
+    {name: "step_up_threshold", passed: true, detail: total > STEPUP ? `above ${gbp(STEPUP)}, so the customer confirms first` : `under ${gbp(STEPUP)}, no step-up needed`}];
+  const outside = cats.filter(c => !allowed.includes(c));
+  const needConfirm = confirmAbove !== null && total > confirmAbove;
+  const mand = [
+    {name: "mandate_signature_valid", passed: true, detail: "mandate carries the customer's valid signature", code: "MANDATE_SIGNATURE_INVALID"},
+    {name: "agent_matches_mandate", passed: true, detail: "mandate was granted to 'shopmate', presented by 'shopmate'", code: "AGENT_NOT_AUTHORISED"},
+    {name: "within_validity_window", passed: true, detail: "valid 1 to 30 November", code: "MANDATE_EXPIRED"},
+    {name: "merchant_in_scope", passed: !onlyM || merchant === onlyM, detail: `merchant '${merchant}'; mandate allows ${onlyM || "any merchant"}`, code: "MERCHANT_OUT_OF_SCOPE"},
+    {name: "categories_in_scope", passed: !outside.length, detail: outside.length ? `cart contains categories outside the mandate: ${outside.join(", ")}` : "all cart categories are within the mandate", code: "CATEGORY_OUT_OF_SCOPE"},
+    {name: "within_budget", passed: spent + total <= budget, detail: `already spent ${gbp(spent)} + this cart ${gbp(total)} against budget ${gbp(budget)}`, code: "BUDGET_EXCEEDED"},
+    {name: "within_transaction_count", passed: used < maxN, detail: `${used} of ${maxN} permitted purchases already used`, code: "TRANSACTION_LIMIT_REACHED"},
+    {name: "confirmation_satisfied", passed: !needConfirm, detail: needConfirm ? "mandate requires customer confirmation for this amount; none recorded" : "no confirmation needed", code: "CONFIRMATION_MISSING"}];
+  const gateOk = gate.every(c => c.passed), findings = mand.filter(c => !c.passed).map(c => c.code);
+  let status, cls, msg;
+  if (!gateOk) { status = "Declined at the gateway"; cls = "bad"; msg = "The merchant's own policy stopped it before the mandate was even checked."; }
+  else if (!findings.length) { status = "Order placed"; cls = "ok"; msg = "Inside the mandate. If the customer disputes it later, the evidence pack recommends fighting."; }
+  else if (mode === "enforce") { status = "Blocked by the mandate check"; cls = "bad"; msg = "Outside what the customer signed, so the order is never placed."; }
+  else { status = "Placed, breach recorded"; cls = "warn"; msg = "Monitor mode records the breach but lets the order through. If the customer disputes it, the pack will say refund, because the merchant's own records support them."; }
+  if (gateOk && (!findings.length || mode === "monitor")) { spent += total; used += 1; }
+  log.unshift(`${status}: ${items.map(x => x[0]).join(", ")} (${gbp(total)})`);
+  $("#t-result").innerHTML = `<h2>Result</h2><div class="verdict ${cls}">${status}${findings.length && gateOk ? ": " + findings.join(", ") : ""}</div><p>${msg}</p>
+    <h3>Gateway</h3>${checkList(gate)}${gateOk ? `<h3>Mandate check (${mode} mode)</h3>${checkList(mand)}` : ""}
+    <h3>Spent so far against this mandate</h3><p class="mono">${gbp(spent)} of ${gbp(budget)} · ${used} of ${maxN} purchases</p>
+    <h3>History</h3><div class="log">${log.map(l => `<p class="small">${esc(l)}</p>`).join("")}</div>`;
+  if (window.innerWidth < 860) $("#t-result").scrollIntoView({behavior: "smooth"});
+});
+
+renderDisputes("DSP-002"); renderCheckout(); renderRecon(); renderLedger(null); renderItems();
+</script>
+</body>
+</html>
