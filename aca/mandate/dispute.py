@@ -104,6 +104,10 @@ def assess(dispute: dict, ledger: Ledger) -> Assessment:
                 "The cart fell outside the customer's mandate ("
                 + ", ".join(mand["payload"]["findings"])
                 + "), so the customer's claim that they did not authorise it is supported by our own records.")
+            if mand["payload"].get("enforcement") == "monitor":
+                a.rationale.append(
+                    "The mandate check ran in monitor mode, so the breach was recorded but the order was not blocked. "
+                    "In enforce mode this order would not have been placed.")
             a.rationale.append("Refund the customer and raise the breach with the agent's operator: the agent exceeded its remit.")
         else:
             a.rationale.append("Authorisation evidence is incomplete. A person should review before responding.")

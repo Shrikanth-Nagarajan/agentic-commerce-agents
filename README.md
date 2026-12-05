@@ -1,6 +1,11 @@
 # Agentic commerce agents
 
-Three working prototypes for the merchant side of agentic commerce, built around one shared evidence ledger. Python standard library only, synthetic data only, 32 unit tests.
+Three working prototypes for the merchant side of agentic commerce, built around one shared evidence ledger. Python standard library only, synthetic data only, 33 unit tests.
+
+By Shri Nagarajan.
+
+- **Clickable prototype:** https://shrikanth-nagarajan.github.io/agentic-commerce-agents/ (or open `index.html`)
+- **One-page brief:** https://shrikanth-nagarajan.github.io/agentic-commerce-agents/brief.html
 
 When an AI agent shops on a customer's behalf, a merchant has three new questions to answer:
 
@@ -14,12 +19,12 @@ When an AI agent shops on a customer's behalf, a merchant has three new question
 
 ```bash
 python3 run_demo.py                          # end-to-end demo, writes to ./out/
-python3 -m unittest discover -s tests -v     # 32 tests
+python3 -m unittest discover -s tests -v     # 33 tests
 ```
 
 Needs Python 3.10 or later. Nothing to install.
 
-The demo pushes 54 synthetic agent checkout requests through the gateway and mandate check, reconciles the resulting orders against a simulated PSP settlement file with breaks planted in it, then builds evidence packs for six chargebacks. Sample output is committed in `out/` so you can read it without running anything. Start with `out/dispute_packs/DSP-002.md`.
+The demo pushes 54 synthetic agent checkout requests through the gateway and mandate check, reconciles the resulting orders against a simulated PSP settlement file with breaks planted in it, then builds evidence packs for six chargebacks. Sample output is committed in `out/` so you can read it without running anything. `python3 site/build.py` turns it into `index.html`, the clickable version. Start with `out/dispute_packs/DSP-002.md`.
 
 ## What each agent does
 
